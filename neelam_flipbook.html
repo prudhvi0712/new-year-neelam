@@ -1,0 +1,477 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>New Year Wishes for Neelam — Interactive Book</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts matching the elegant calligraphy & serif aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Lock the viewport so scrolling turns pages instead of scrolling the screen */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #3b3026 0%, #1c1612 100%);
+      font-family: 'Lora', serif;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-script {
+      font-family: 'Alex Brush', cursive;
+    }
+    .font-serif-elegant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-body {
+      font-family: 'Lora', serif;
+    }
+
+    /* Cream watercolor paper texture styling */
+    .card-surface {
+      background-color: #fbf7ef;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(212, 180, 140, 0.22) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(196, 164, 124, 0.18) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(212, 180, 140, 0.22) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(196, 164, 124, 0.18) 0px, transparent 50%),
+        linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(245,235,218,0.4) 100%);
+      box-shadow: inset 0 0 40px rgba(139, 109, 76, 0.12);
+    }
+
+    /* Card 6: Grand 2027 Celebration Surface */
+    .card-celebration {
+      background-color: #fbf7ef;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(235, 185, 100, 0.30) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(226, 152, 138, 0.25) 0px, transparent 48%),
+        radial-gradient(at 50% 85%, rgba(212, 168, 92, 0.28) 0px, transparent 52%),
+        radial-gradient(at 0% 100%, rgba(196, 164, 124, 0.22) 0px, transparent 50%),
+        linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(245,235,218,0.48) 100%);
+      box-shadow: inset 0 0 42px rgba(139, 109, 76, 0.16);
+    }
+
+    /* Hardcover Feel for the First Page (Cover) */
+    .page.cover-page {
+      transition: transform 1.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.7s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .page.cover-page.flipped {
+      transform: rotateY(-176deg);
+      box-shadow: -8px 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 3D Book Perspective Container */
+    .book-scene {
+      perspective: 2200px;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 0;
+    }
+
+    /* Responsive Book Dimensions */
+    .book {
+      position: relative;
+      width: min(90vw, 430px);
+      height: min(74vh, 600px);
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Book spine illusion */
+    .book::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 4px;
+      bottom: 4px;
+      width: 12px;
+      background: linear-gradient(90deg, #4a3520, #8a6d4b, #4a3520);
+      border-radius: 4px 0 0 4px;
+      z-index: 0;
+      box-shadow: inset -2px 0 4px rgba(0,0,0,0.4);
+    }
+
+    /* Stacked Page Edges on the right */
+    .book::after {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: 6px;
+      bottom: 6px;
+      width: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f5ecd9 0px,
+        #f5ecd9 1px,
+        #d8c8b0 1px,
+        #d8c8b0 2px
+      );
+      border-radius: 0 3px 3px 0;
+      z-index: 0;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.3);
+    }
+
+    /* Individual Flippable Page */
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 1.35s ease;
+      border-radius: 2px 12px 12px 2px;
+      cursor: pointer;
+    }
+
+    .page.flipped {
+      transform: rotateY(-178deg);
+    }
+
+    /* Gentle paper bend/curl effect when touched or hovered */
+    .page:not(.cover-page):hover:not(.flipped) {
+      transform: rotateY(-12deg) skewY(-0.6deg);
+    }
+    .page:not(.flipped):active {
+      transform: rotateY(-18deg) skewY(-1deg);
+      transition: transform 0.25s ease-out;
+    }
+
+    .page-front, .page-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 2px 12px 12px 2px;
+      overflow: hidden;
+    }
+
+    /* Spine shadow gradient on the left edge */
+    .page-front::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 26px;
+      background: linear-gradient(90deg, rgba(60, 42, 24, 0.22) 0%, rgba(60, 42, 24, 0.05) 45%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .page-back {
+      transform: rotateY(180deg);
+      background-color: #f3ebdc;
+      background-image: linear-gradient(90deg, rgba(60, 42, 24, 0.14) 0%, transparent 18%);
+      border-radius: 12px 2px 2px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a88d6b;
+    }
+
+    .inner-gold-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(180, 145, 92, 0.55);
+      pointer-events: none;
+    }
+
+    /* Shimmering Gold Gradient Text for 2027 */
+    .gold-blast-text {
+      background: linear-gradient(180deg, #8c5a20 0%, #c88d2c 48%, #5e3914 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(200, 141, 44, 0.32));
+    }
+
+    @keyframes fireworkPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .firework-burst {
+      animation: fireworkPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes confettiDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.9; }
+      50% { transform: translateY(-7px) rotate(14deg); opacity: 1; }
+    }
+    .confetti-piece {
+      animation: confettiDrift 3.2s ease-in-out infinite;
+    }
+
+    /* Festive Blasting Paper Strips */
+    .paper-strip {
+      position: absolute;
+      width: 7px;
+      height: 18px;
+      border-radius: 2px;
+      pointer-events: none;
+      opacity: 0.85;
+      box-shadow: 0 1px 2px rgba(92, 61, 34, 0.15);
+      animation: confettiDrift 3.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between py-4 px-3">
+
+  <!-- Top subtle title -->
+  <header class="text-center z-20 pt-1">
+    <p class="text-[#d9c3a3] text-xs tracking-[0.25em] uppercase font-serif-elegant font-semibold">
+      A New Year Book for Neelam
+    </p>
+  </header>
+
+  <!-- 3D Flipbook Stage -->
+  <main class="book-scene" id="bookScene">
+    <div class="book" id="book"></div>
+  </main>
+
+  <!-- Bottom Navigation Controls -->
+  <footer class="z-20 flex flex-col items-center gap-1.5 pb-2 w-full max-w-md">
+    <div class="flex items-center justify-center gap-5">
+      <button id="prevBtn"
+        class="px-5 py-2.5 rounded-full bg-[#4e3822]/90 hover:bg-[#664a2e] active:scale-95 text-[#f7eee0] border border-[#c8a97e]/40 shadow-lg transition flex items-center gap-2 text-sm font-serif-elegant tracking-wider disabled:opacity-35 disabled:pointer-events-none"
+        aria-label="Previous Page">
+        <span>&#8592;</span> Prev
+      </button>
+
+      <div id="pageIndicator" class="text-[#e8d6bc] font-serif-elegant text-base tracking-widest min-w-[72px] text-center">
+        1 / 7
+      </div>
+
+      <button id="nextBtn"
+        class="px-5 py-2.5 rounded-full bg-[#4e3822]/90 hover:bg-[#664a2e] active:scale-95 text-[#f7eee0] border border-[#c8a97e]/40 shadow-lg transition flex items-center gap-2 text-sm font-serif-elegant tracking-wider disabled:opacity-35 disabled:pointer-events-none"
+        aria-label="Next Page">
+        Next <span>&#8594;</span>
+      </button>
+    </div>
+    <p class="text-[#b89f7d] text-[11px] tracking-wider font-body">
+      Scroll, swipe, or tap page edge to turn
+    </p>
+  </footer>
+
+  <script>
+    // DOM Elements
+    const bookEl = document.getElementById('book');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageIndicator = document.getElementById('pageIndicator');
+
+    // All 7 New Year Cards Data (Cover Page is 2027 Celebration)
+    const cardsData = [
+      {
+        type: "celebration",
+        label: "Cover • Open Book",
+        year: "2027",
+        headline: "Happy New Year!",
+        subline: "A Little Book of Wishes for Neelam",
+        note: "May 2027 sparkle with good health, grand success, and beautiful memories every single day."
+      },
+      {
+        type: "standard",
+        label: "Page 1 of 6",
+        title: "Hi Neelam,<br>Wishing you a very,<br>very happy New Year!",
+        titleSize: "text-[2.15rem] sm:text-[2.5rem] leading-[1.08]",
+        body: [
+          "Can you believe this is already our second New Year since we met?",
+          "What I feel for you doesn’t stop with this year—from the day we met until today, I have been so genuinely happy with you, and I truly, truly love working with you.",
+          "Having you as a colleague has been such a blessing."
+        ]
+      },
+      {
+        type: "standard",
+        label: "Page 2 of 6",
+        title: "Always There<br>for Me",
+        subtitle: "A True Blessing as a Colleague",
+        titleSize: "text-[2.55rem] sm:text-[2.95rem] leading-[1.05]",
+        body: [
+          "Having you as a colleague has been such a blessing.",
+          "Whenever I’m stuck on a ticket or unsure of what to do, you respond right away, guide me smoothly, and make everything feel easy."
+        ]
+      },
+      {
+        type: "standard",
+        label: "Page 3 of 6",
+        title: "How Do You<br>Always Know?",
+        subtitle: "Like an Angel Appearing on Cue",
+        titleSize: "text-[2.55rem] sm:text-[2.95rem] leading-[1.05]",
+        body: [
+          "There are so many times I need help, yet feel a little afraid to ask what you might think.",
+          "In those exact moments, I silently wish for help—and right away you call and resolve the problem so effortlessly. It amazes me every time, like an angel appearing on cue."
+        ]
+      },
+      {
+        type: "standard",
+        label: "Page 4 of 6",
+        title: "Feelings<br>Before Words",
+        subtitle: "Safety, Respect & Patience",
+        titleSize: "text-[2.55rem] sm:text-[2.95rem] leading-[1.05]",
+        body: [
+          "Working with you makes me feel truly safe, supported, and respected.",
+          "I’ve learned so much from you—not just work knowledge, but even how to communicate better too. Thank you for your patience with my little English over the years, and for always understanding my feelings before my words."
+        ]
+      },
+      {
+        type: "standard",
+        label: "Page 5 of 6",
+        title: "My Favorite<br>Helper",
+        subtitle: "Thank You for Everything, Neelam",
+        titleSize: "text-[2.55rem] sm:text-[2.95rem] leading-[1.05]",
+        body: [
+          "You’re truly one of the kindest, greatest people I’ve worked with, and my favorite helper on the team.",
+          "Thank you for everything, Neelam. Wishing you a wonderful New Year filled with happiness, good health, and continued success!"
+        ],
+        closing: "Happy New Year!"
+      },
+      {
+        type: "parents",
+        label: "Page 6 of 6",
+        title: "Warmest Wishes<br>to Your Family",
+        subtitle: "For Auntie & Uncle",
+        titleSize: "text-[2.3rem] sm:text-[2.65rem] leading-[1.08]",
+        body: [
+          "Please convey my warmest and most respectful New Year wishes to Auntie and Uncle as well.",
+          "Wishing both of them wonderful health, lasting peace, and lots of happiness throughout 2027!"
+        ],
+        closing: "With warmth & gratitude"
+      }
+    ];
+
+    const totalPages = cardsData.length;
+    let currentPage = 0;
+    let isAnimating = false;
+
+    // Corner botanical SVG ornament
+    const cornerSvg = (classes) => `
+      <svg class="absolute w-24 h-24 pointer-events-none opacity-80 ${classes}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 8 C28 10, 44 26, 48 48" stroke="#b8945c" stroke-width="1.2" fill="none"/>
+        <path d="M8 8 C10 28, 26 44, 48 48" stroke="#b8945c" stroke-width="1.2" fill="none"/>
+        <ellipse cx="26" cy="14" rx="7" ry="3.2" transform="rotate(18 26 14)" fill="#d6b98c" fill-opacity="0.65" stroke="#a68149" stroke-width="0.6"/>
+        <ellipse cx="14" cy="26" rx="7" ry="3.2" transform="rotate(72 14 26)" fill="#d6b98c" fill-opacity="0.65" stroke="#a68149" stroke-width="0.6"/>
+        <ellipse cx="42" cy="22" rx="6" ry="2.8" transform="rotate(35 42 22)" fill="#e3cca6" fill-opacity="0.65" stroke="#a68149" stroke-width="0.6"/>
+        <ellipse cx="22" cy="42" rx="6" ry="2.8" transform="rotate(55 22 42)" fill="#e3cca6" fill-opacity="0.65" stroke="#a68149" stroke-width="0.6"/>
+        <circle cx="54" cy="54" r="2.2" fill="#c9a56b"/>
+        <circle cx="62" cy="18" r="1.5" fill="#c9a56b"/>
+        <circle cx="18" cy="62" r="1.5" fill="#c9a56b"/>
+      </svg>
+    `;
+
+    // Firework SVG burst ornament for Card 6
+    const fireworkSvg = (classes, color = "#c88d2c") => `
+      <svg class="absolute pointer-events-none firework-burst ${classes}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="${color}" stroke-width="1.8" stroke-linecap="round">
+          <line x1="60" y1="8" x2="60" y2="30"/>
+          <line x1="60" y1="90" x2="60" y2="112"/>
+          <line x1="8" y1="60" x2="30" y2="60"/>
+          <line x1="90" y1="60" x2="112" y2="60"/>
+          <line x1="23" y1="23" x2="39" y2="39"/>
+          <line x1="81" y1="81" x2="97" y2="97"/>
+          <line x1="97" y1="23" x2="81" y2="39"/>
+          <line x1="39" y1="81" x2="23" y2="97"/>
+        </g>
+        <g fill="#f5c96b">
+          <circle cx="60" cy="4" r="2.6"/>
+          <circle cx="60" cy="116" r="2.6"/>
+          <circle cx="4" cy="60" r="2.6"/>
+          <circle cx="116" cy="60" r="2.6"/>
+          <circle cx="19" cy="19" r="2.2"/>
+          <circle cx="101" cy="101" r="2.2"/>
+          <circle cx="101" cy="19" r="2.2"/>
+          <circle cx="19" cy="101" r="2.2"/>
+          <circle cx="60" cy="60" r="4.8" fill="${color}"/>
+        </g>
+      </svg>
+    `;
+
+    // Delicate Floral Bouquet SVG for Card 6 corners
+    const bouquetSvg = (classes) => `
+      <svg class="absolute w-28 h-28 pointer-events-none opacity-90 ${classes}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Stems -->
+        <path d="M22 98 C30 76, 46 58, 66 44" stroke="#8a7456" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M22 98 C40 84, 58 72, 78 68" stroke="#8a7456" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M22 98 C24 72, 32 52, 42 32" stroke="#8a7456" stroke-width="1.3" stroke-linecap="round"/>
+        <!-- Leaves -->
+        <ellipse cx="46" cy="70" rx="10" ry="4.5" transform="rotate(-35 46 70)" fill="#c9b486" stroke="#8f7245" stroke-width="0.6"/>
+        <ellipse cx="56" cy="80" rx="9" ry="4" transform="rotate(-18 56 80)" fill="#d6c096" stroke="#8f7245" stroke-width="0.6"/>
+        <ellipse cx="32" cy="64" rx="9" ry="4" transform="rotate(-70 32 64)" fill="#c9b486" stroke="#8f7245" stroke-width="0.6"/>
+        <!-- Roses / Flowers -->
+        <circle cx="66" cy="44" r="10" fill="#dfb0a4" stroke="#b07568" stroke-width="0.8"/>
+        <circle cx="66" cy="44" r="5.5" fill="#ecc9be"/>
+        <circle cx="42" cy="32" r="8.5" fill="#e8c882" stroke="#b88b3a" stroke-width="0.8"/>
+        <circle cx="42" cy="32" r="4.5" fill="#f7e2b2"/>
+        <circle cx="78" cy="68" r="8" fill="#dfb0a4" stroke="#b07568" stroke-width="0.8"/>
+        <circle cx="78" cy="68" r="4" fill="#f2d5cc"/>
+        <!-- Gold Berries / Sparkles -->
+        <circle cx="56" cy="24" r="2.5" fill="#c89236"/>
+        <circle cx="84" cy="48" r="2.2" fill="#c89236"/>
+        <circle cx="28" cy="46" r="2" fill="#c89236"/>
+        <!-- Ribbon Bow -->
+        <path d="M16 94 L28 94 L24 106 Z" fill="#c89236" opacity="0.85"/>
+      </svg>
+    `;
+
+    // Reusable thin divider ornament
+    const dividerSvg = `
+      <div class="flex items-center justify-center gap-2 my-3 opacity-80">
+        <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#b8945c]"></span>
+        <svg class="w-4 h-4 text-[#b8945c]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+        </svg>
+        <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#b8945c]"></span>
+      </div>
+    `;
+
+    // Build all 7 flippable pages
+    function buildBook() {
+      bookEl.innerHTML = '';
+      cardsData.forEach((card, index) => {
+        const page = document.createElement('div');
+        page.className = index === 0 ? 'page cover-page' : 'page';
+        page.id = `page-${index}`;
+        page.style.zIndex = totalPages - index;
+
+        let frontHtml = '';
+
+        if (card.type === 'celebration') {
+          frontHtml = `
+            <div class="page-front card-celebration flex flex-col justify-between items-center text-center p-7 sm:p-9 relative">
+              <div class="inner-gold-frame"></div>
+
+              <!-- Corner Botanical Accents to match book cover -->
+              ${cornerSvg('top-0 left-0')}
+              ${cornerSvg('top-0 right-0 -scale-x-100')}
+
+              <!-- Clean Blasting Paper Strips (Confetti) -->
+              <span class="paper-strip top-12 left-12 bg-[#d49638] rotate-[28deg]"></span>
+              <span class="paper-strip top-16 left-28 bg-[#d98c82] -rotate-[35deg]" style="animation-delay:0.5s"></span>
+              <span class="paper-strip top-10 right-14 bg-[#c89a45] -rotate-[22deg]" style="animation-delay:0.8s"></span>
+              <span class="paper-strip top-24 right-24 bg-[#e0b868] rotate-[40deg]" style="animation-delay:0.3s"></span>
+              <span class="paper-strip top-36 left-8 bg-[#c97e74] rotate-[55deg]" style="animation-delay:1.1s"></span>
+              <span class="paper-strip top-40 right-8 bg-[#d49638] -rotate-[48deg]" style="animation-delay:0.7s"></span>
+              <span class="paper-strip bottom-36 left-10 bg-[#e6bd6b] -rotate-[30deg]" style="animation-delay:0.9s"></span>
+              <span class="paper-strip bottom-32 right-12 bg-[#d98c82] rotate-[25deg]" style="animation-delay:0.4s"></span>
+
+              <!-- Soft Confetti Dots -->
+              <span class="confetti-piece absolute top-20 left-20 w-2 h-2 rounded-full bg-[#c88d2c]"></span>
+              <span class="confetti-piece absolute top-14 right-28 w-2.5 h-2.5 rounded-full bg-[#d98c82]" style="animation-delay:0.6s"></span>
+              <span class="confetti-piece absolute bottom-44 left-16 w-2 h-2 rounded-full bg-[#c9a152]" style="animation-delay:1.0s"></span>
+              <span class="confetti-piece absolute bottom-40 right-16 w-2.5 h-2.5 rounded-full bg-[#d49638]" style="animation-delay:0.2s"></span>
+
+              <!-- Delicate Floral Bouquets -->
+              ${bouquetSvg('bottom-1 left-0')}
