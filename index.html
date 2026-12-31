@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>New Year Wishes for Neelam — Interactive Book</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts matching the elegant calligraphy & serif aesthetic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    /* Lock the viewport so scrolling turns pages instead of scrolling the screen */
+    /* Lock viewport so scrolling turns pages instead of scrolling the screen */
     html, body {
       margin: 0;
       padding: 0;
@@ -24,15 +25,9 @@
       -webkit-user-select: none;
     }
 
-    .font-script {
-      font-family: 'Alex Brush', cursive;
-    }
-    .font-serif-elegant {
-      font-family: 'Cormorant Garamond', serif;
-    }
-    .font-body {
-      font-family: 'Lora', serif;
-    }
+    .font-script { font-family: 'Alex Brush', cursive; }
+    .font-serif-elegant { font-family: 'Cormorant Garamond', serif; }
+    .font-body { font-family: 'Lora', serif; }
 
     /* Cream watercolor paper texture styling */
     .card-surface {
@@ -46,7 +41,7 @@
       box-shadow: inset 0 0 40px rgba(139, 109, 76, 0.12);
     }
 
-    /* Card 6: Grand 2027 Celebration Surface */
+    /* Cover: Grand 2027 Celebration Surface */
     .card-celebration {
       background-color: #fbf7ef;
       background-image:
@@ -56,16 +51,6 @@
         radial-gradient(at 0% 100%, rgba(196, 164, 124, 0.22) 0px, transparent 50%),
         linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(245,235,218,0.48) 100%);
       box-shadow: inset 0 0 42px rgba(139, 109, 76, 0.16);
-    }
-
-    /* Hardcover Feel for the First Page (Cover) */
-    .page.cover-page {
-      transition: transform 1.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.7s ease;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-    .page.cover-page.flipped {
-      transform: rotateY(-176deg);
-      box-shadow: -8px 10px 26px rgba(0, 0, 0, 0.35);
     }
 
     /* 3D Book Perspective Container */
@@ -137,8 +122,19 @@
       cursor: pointer;
     }
 
+    /* Hardcover Feel for the First Page (Cover) */
+    .page.cover-page {
+      transition: transform 1.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.7s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
     .page.flipped {
       transform: rotateY(-178deg);
+    }
+
+    .page.cover-page.flipped {
+      transform: rotateY(-176deg);
+      box-shadow: -8px 10px 26px rgba(0, 0, 0, 0.35);
     }
 
     /* Gentle paper bend/curl effect when touched or hovered */
@@ -198,18 +194,11 @@
       filter: drop-shadow(0 3px 10px rgba(200, 141, 44, 0.32));
     }
 
-    @keyframes fireworkPulse {
-      0%, 100% { transform: scale(0.92); opacity: 0.65; }
-      50% { transform: scale(1.12); opacity: 1; }
-    }
-    .firework-burst {
-      animation: fireworkPulse 2.6s ease-in-out infinite;
-    }
-
     @keyframes confettiDrift {
       0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.9; }
       50% { transform: translateY(-7px) rotate(14deg); opacity: 1; }
     }
+
     .confetti-piece {
       animation: confettiDrift 3.2s ease-in-out infinite;
     }
@@ -371,56 +360,24 @@
       </svg>
     `;
 
-    // Firework SVG burst ornament for Card 6
-    const fireworkSvg = (classes, color = "#c88d2c") => `
-      <svg class="absolute pointer-events-none firework-burst ${classes}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="${color}" stroke-width="1.8" stroke-linecap="round">
-          <line x1="60" y1="8" x2="60" y2="30"/>
-          <line x1="60" y1="90" x2="60" y2="112"/>
-          <line x1="8" y1="60" x2="30" y2="60"/>
-          <line x1="90" y1="60" x2="112" y2="60"/>
-          <line x1="23" y1="23" x2="39" y2="39"/>
-          <line x1="81" y1="81" x2="97" y2="97"/>
-          <line x1="97" y1="23" x2="81" y2="39"/>
-          <line x1="39" y1="81" x2="23" y2="97"/>
-        </g>
-        <g fill="#f5c96b">
-          <circle cx="60" cy="4" r="2.6"/>
-          <circle cx="60" cy="116" r="2.6"/>
-          <circle cx="4" cy="60" r="2.6"/>
-          <circle cx="116" cy="60" r="2.6"/>
-          <circle cx="19" cy="19" r="2.2"/>
-          <circle cx="101" cy="101" r="2.2"/>
-          <circle cx="101" cy="19" r="2.2"/>
-          <circle cx="19" cy="101" r="2.2"/>
-          <circle cx="60" cy="60" r="4.8" fill="${color}"/>
-        </g>
-      </svg>
-    `;
-
-    // Delicate Floral Bouquet SVG for Card 6 corners
+    // Delicate Floral Bouquet SVG for Cover Page corners
     const bouquetSvg = (classes) => `
       <svg class="absolute w-28 h-28 pointer-events-none opacity-90 ${classes}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Stems -->
         <path d="M22 98 C30 76, 46 58, 66 44" stroke="#8a7456" stroke-width="1.5" stroke-linecap="round"/>
         <path d="M22 98 C40 84, 58 72, 78 68" stroke="#8a7456" stroke-width="1.3" stroke-linecap="round"/>
         <path d="M22 98 C24 72, 32 52, 42 32" stroke="#8a7456" stroke-width="1.3" stroke-linecap="round"/>
-        <!-- Leaves -->
         <ellipse cx="46" cy="70" rx="10" ry="4.5" transform="rotate(-35 46 70)" fill="#c9b486" stroke="#8f7245" stroke-width="0.6"/>
         <ellipse cx="56" cy="80" rx="9" ry="4" transform="rotate(-18 56 80)" fill="#d6c096" stroke="#8f7245" stroke-width="0.6"/>
         <ellipse cx="32" cy="64" rx="9" ry="4" transform="rotate(-70 32 64)" fill="#c9b486" stroke="#8f7245" stroke-width="0.6"/>
-        <!-- Roses / Flowers -->
         <circle cx="66" cy="44" r="10" fill="#dfb0a4" stroke="#b07568" stroke-width="0.8"/>
         <circle cx="66" cy="44" r="5.5" fill="#ecc9be"/>
         <circle cx="42" cy="32" r="8.5" fill="#e8c882" stroke="#b88b3a" stroke-width="0.8"/>
         <circle cx="42" cy="32" r="4.5" fill="#f7e2b2"/>
         <circle cx="78" cy="68" r="8" fill="#dfb0a4" stroke="#b07568" stroke-width="0.8"/>
         <circle cx="78" cy="68" r="4" fill="#f2d5cc"/>
-        <!-- Gold Berries / Sparkles -->
         <circle cx="56" cy="24" r="2.5" fill="#c89236"/>
         <circle cx="84" cy="48" r="2.2" fill="#c89236"/>
         <circle cx="28" cy="46" r="2" fill="#c89236"/>
-        <!-- Ribbon Bow -->
         <path d="M16 94 L28 94 L24 106 Z" fill="#c89236" opacity="0.85"/>
       </svg>
     `;
@@ -452,11 +409,10 @@
             <div class="page-front card-celebration flex flex-col justify-between items-center text-center p-7 sm:p-9 relative">
               <div class="inner-gold-frame"></div>
 
-              <!-- Corner Botanical Accents to match book cover -->
               ${cornerSvg('top-0 left-0')}
               ${cornerSvg('top-0 right-0 -scale-x-100')}
 
-              <!-- Clean Blasting Paper Strips (Confetti) -->
+              <!-- Blasting Paper Strips -->
               <span class="paper-strip top-12 left-12 bg-[#d49638] rotate-[28deg]"></span>
               <span class="paper-strip top-16 left-28 bg-[#d98c82] -rotate-[35deg]" style="animation-delay:0.5s"></span>
               <span class="paper-strip top-10 right-14 bg-[#c89a45] -rotate-[22deg]" style="animation-delay:0.8s"></span>
@@ -472,5 +428,230 @@
               <span class="confetti-piece absolute bottom-44 left-16 w-2 h-2 rounded-full bg-[#c9a152]" style="animation-delay:1.0s"></span>
               <span class="confetti-piece absolute bottom-40 right-16 w-2.5 h-2.5 rounded-full bg-[#d49638]" style="animation-delay:0.2s"></span>
 
-              <!-- Delicate Floral Bouquets -->
+              <!-- Floral Bouquets -->
               ${bouquetSvg('bottom-1 left-0')}
+              ${bouquetSvg('bottom-1 right-0 -scale-x-100')}
+
+              <div class="h-3"></div>
+
+              <div class="relative z-10 flex flex-col items-center justify-center my-auto px-2">
+                <p class="font-serif-elegant uppercase tracking-[0.35em] text-[#7a5228] text-xs font-bold mb-1">
+                  &#10024; Welcome To &#10024;
+                </p>
+
+                <div class="font-serif-elegant font-bold text-[4.8rem] sm:text-[5.5rem] leading-none gold-blast-text tracking-wider">
+                  ${card.year}
+                </div>
+
+                <h1 class="font-script text-[#5c3d22] text-[2.8rem] sm:text-[3.2rem] leading-tight mt-1 drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)]">
+                  ${card.headline}
+                </h1>
+
+                ${dividerSvg}
+
+                <p class="font-serif-elegant font-bold text-[#6e4822] text-lg sm:text-xl leading-snug max-w-[300px]">
+                  ${card.subline}
+                </p>
+
+                <p class="font-body text-[#2d2015] text-[13.5px] sm:text-[14.5px] leading-[1.6] mt-4 max-w-[285px]">
+                  ${card.note}
+                </p>
+              </div>
+
+              <div class="relative z-10 mt-2">
+                <span class="font-serif-elegant font-semibold text-[#5c4228] text-sm tracking-widest">
+                  ${card.label}
+                </span>
+              </div>
+            </div>
+          `;
+        } else {
+          const bodyHtml = card.body
+            .map((p, i) => `
+              <p class="font-body text-[#261b12] text-[13.5px] sm:text-[15px] leading-[1.58] tracking-[0.01em] px-2">
+                ${p}
+              </p>
+              ${i < card.body.length - 1 ? '<div class="w-8 h-[1px] bg-[#cbb088]/70 mx-auto my-2.5"></div>' : ''}
+            `)
+            .join('');
+
+          frontHtml = `
+            <div class="page-front card-surface flex flex-col justify-between items-center text-center p-7 sm:p-9 relative">
+              <div class="inner-gold-frame"></div>
+
+              ${cornerSvg('top-0 left-0')}
+              ${cornerSvg('top-0 right-0 -scale-x-100')}
+              ${cornerSvg('bottom-0 left-0 -scale-y-100')}
+              ${cornerSvg('bottom-0 right-0 -scale-x-100 -scale-y-100')}
+
+              <div class="h-2"></div>
+
+              <div class="relative z-10 flex flex-col items-center justify-center my-auto w-full px-1">
+                <h1 class="font-script text-[#5c3d22] ${card.titleSize} drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+                  ${card.title}
+                </h1>
+
+                ${card.subtitle ? `
+                  <h2 class="font-script text-[#785432] text-[1.45rem] sm:text-[1.65rem] mt-2 leading-tight">
+                    ${card.subtitle}
+                  </h2>
+                ` : ''}
+
+                ${dividerSvg}
+
+                <div class="mt-1 space-y-1">
+                  ${bodyHtml}
+                </div>
+
+                ${card.closing ? `
+                  <p class="font-serif-elegant font-bold text-[#4a311a] text-lg sm:text-xl mt-4 tracking-wide">
+                    ${card.closing}
+                  </p>
+                ` : ''}
+              </div>
+
+              <div class="relative z-10 mt-2">
+                <span class="font-serif-elegant font-semibold text-[#5c4228] text-sm tracking-widest">
+                  ${card.label}
+                </span>
+              </div>
+            </div>
+          `;
+        }
+
+        page.innerHTML = `
+          ${frontHtml}
+          <div class="page-back p-6 text-center border border-[#d6c2a5]/40">
+            <div class="border border-[#c7ab82]/30 w-full h-full flex items-center justify-center rounded-lg">
+              <span class="font-script text-3xl text-[#b89a6e]/45">Neelam</span>
+            </div>
+          </div>
+        `;
+
+        page.addEventListener('click', (e) => {
+          const rect = page.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          if (clickX > rect.width * 0.4) {
+            nextPage();
+          } else {
+            prevPage();
+          }
+        });
+
+        bookEl.appendChild(page);
+      });
+
+      updateUI();
+    }
+
+    function updateUI() {
+      for (let i = 0; i < totalPages; i++) {
+        const page = document.getElementById(`page-${i}`);
+        if (!page) continue;
+
+        if (i < currentPage) {
+          if (!page.classList.contains('flipped')) {
+            page.style.zIndex = totalPages + 10;
+            page.classList.add('flipped');
+            const delay = i === 0 ? 850 : 650;
+            setTimeout(() => {
+              if (page.classList.contains('flipped')) {
+                page.style.zIndex = i + 1;
+              }
+            }, delay);
+          } else {
+            page.style.zIndex = i + 1;
+          }
+        } else {
+          if (page.classList.contains('flipped')) {
+            page.style.zIndex = totalPages + 10;
+            page.classList.remove('flipped');
+            const delay = i === 0 ? 850 : 650;
+            setTimeout(() => {
+              if (!page.classList.contains('flipped')) {
+                page.style.zIndex = totalPages - i;
+              }
+            }, delay);
+          } else {
+            page.style.zIndex = totalPages - i;
+          }
+        }
+      }
+
+      const displayPage = Math.min(currentPage + 1, totalPages);
+      pageIndicator.textContent = `${displayPage} / ${totalPages}`;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage >= totalPages - 1;
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages - 1 && !isAnimating) {
+        isAnimating = true;
+        currentPage++;
+        updateUI();
+        setTimeout(() => { isAnimating = false; }, 950);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0 && !isAnimating) {
+        isAnimating = true;
+        currentPage--;
+        updateUI();
+        setTimeout(() => { isAnimating = false; }, 950);
+      }
+    }
+
+    nextBtn.addEventListener('click', nextPage);
+    prevBtn.addEventListener('click', prevPage);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+        e.preventDefault();
+        nextPage();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        prevPage();
+      }
+    });
+
+    let wheelCooldown = false;
+    window.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (wheelCooldown) return;
+      if (Math.abs(e.deltaY) > 15 || Math.abs(e.deltaX) > 15) {
+        wheelCooldown = true;
+        if (e.deltaY > 0 || e.deltaX > 0) {
+          nextPage();
+        } else {
+          prevPage();
+        }
+        setTimeout(() => { wheelCooldown = false; }, 650);
+      }
+    }, { passive: false });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+
+      if (Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX > 40) nextPage();
+        else if (diffX < -40) prevPage();
+      } else {
+        if (diffY > 40) nextPage();
+        else if (diffY < -40) prevPage();
+      }
+    }, { passive: true });
+
+    window.addEventListener('load', buildBook);
+  </script>
+</body>
+</html>
